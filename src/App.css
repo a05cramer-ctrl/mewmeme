@@ -1,0 +1,609 @@
+/* App container */
+.app {
+  min-height: 100vh;
+  background: #0d0d0f;
+  color: #f0f4f8;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(13, 13, 15, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-symbol {
+  font-family: 'JetBrains Mono', system-ui, monospace;
+  font-weight: 700;
+  color: #d4af37;
+  font-size: 1.25rem;
+}
+
+.logo-text {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #f0f4f8;
+}
+
+.nav {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav a:hover {
+  color: #d4af37;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem 4rem;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.face-silhouette {
+  position: absolute;
+  width: 300px;
+  height: 400px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 50% 50% 40% 40%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.face-left {
+  left: -100px;
+  border-right: none;
+}
+
+.face-right {
+  right: -100px;
+  left: auto;
+  border-left: none;
+}
+
+.chin-glow {
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 80px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(212, 175, 55, 0.4) 0%,
+    transparent 70%
+  );
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+}
+
+.hero-mascot {
+  margin-bottom: 1.5rem;
+  animation: ascend 2s ease-in-out infinite;
+}
+
+.mascot-image {
+  width: 180px;
+  height: auto;
+  border-radius: 16px;
+  border: 2px solid rgba(212, 175, 55, 0.5);
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+  object-fit: contain;
+}
+
+.jawline-path {
+  animation: jawlineGlow 2s ease-in-out infinite;
+}
+
+.hero-headline {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+  color: #f0f4f8;
+}
+
+.hero-headline .highlight {
+  color: #d4af37;
+  text-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+}
+
+.hero-subheadline {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 2.5rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.cta-primary {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: #d4af37;
+  color: #0d0d0f;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cta-primary:hover {
+  transform: translateY(-2px);
+}
+
+.cta-secondary {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: transparent;
+  color: #d4af37;
+  border: 2px solid #d4af37;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cta-secondary:hover {
+  background: rgba(212, 175, 55, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Meme counters */
+.meme-counters {
+  position: absolute;
+  top: 6rem;
+  right: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 3;
+}
+
+.counter-badge {
+  background: #1e1e24;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  text-align: right;
+}
+
+.counter-value {
+  display: block;
+  font-family: 'JetBrains Mono', system-ui, monospace;
+  font-weight: 700;
+  color: #d4af37;
+  font-size: 1.1rem;
+}
+
+.counter-label {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Meme popups */
+.meme-popup {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  padding: 1rem 1.5rem;
+  background: #1e1e24;
+  border: 2px solid #d4af37;
+  border-radius: 8px;
+  font-weight: 700;
+  color: #d4af37;
+  z-index: 1000;
+  animation: floatIn 0.5s ease-out forwards, pulseGlow 1s ease-in-out 0.5s infinite;
+  pointer-events: none;
+}
+
+/* Sections */
+.section {
+  padding: 5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  color: #f0f4f8;
+}
+
+.section-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* How to Mew */
+.mew-content {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.mew-intro {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 1.5rem;
+}
+
+.mew-subhead {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #d4af37;
+  margin: 0 0 0.75rem;
+}
+
+.mew-steps {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.mew-steps li {
+  margin-bottom: 0.5rem;
+}
+
+.mew-note {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  font-style: italic;
+}
+
+/* Tokenomics / Facial Structure */
+.structure-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.structure-card {
+  background: #1e1e24;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.structure-card:hover {
+  border-color: var(--electric-blue);
+  box-shadow: 0 0 20px var(--electric-blue-glow);
+}
+
+.structure-value {
+  font-family: 'JetBrains Mono', system-ui, monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #d4af37;
+  margin-bottom: 0.25rem;
+}
+
+.structure-label {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+  color: #f0f4f8;
+}
+
+.structure-desc {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.structure-visual {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.structure-face {
+  width: 120px;
+  height: 144px;
+  opacity: 0.5;
+}
+
+/* Roadmap / Glow-Up Phases */
+.phases-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.phase-card {
+  background: #1e1e24;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  transition: all 0.2s;
+}
+
+.phase-card:hover {
+  border-color: var(--electric-blue);
+}
+
+.phase-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.phase-badge {
+  font-family: 'JetBrains Mono', system-ui, monospace;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.5rem;
+  background: #d4af37;
+  color: #0d0d0f;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.phase-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #f0f4f8;
+}
+
+.phase-desc {
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: #16161a;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d4af37, #b8960c);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.progress-label {
+  font-family: 'JetBrains Mono', system-ui, monospace;
+  font-size: 0.85rem;
+  color: #d4af37;
+  min-width: 90px;
+}
+
+/* Before/After */
+.before-after-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding: 2rem;
+}
+
+.ba-card {
+  background: #1e1e24;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 12px;
+  padding: 2rem 3rem;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.ba-card.before {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.ba-card.after {
+  border-color: #d4af37;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+.ba-icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.ba-card span {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ba-arrow {
+  font-size: 2rem;
+  color: #d4af37;
+}
+
+/* Community / Jawline Society */
+.society-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.society-stat {
+  text-align: center;
+  padding: 1.5rem;
+  background: #1e1e24;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 12px;
+}
+
+.stat-value {
+  display: block;
+  font-family: 'JetBrains Mono', system-ui, monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #d4af37;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.community-cta {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.community-cta p {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 1.5rem;
+}
+
+.community-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.certified-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.badge {
+  padding: 0.5rem 1rem;
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid #d4af37;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #d4af37;
+}
+
+/* Image Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.gallery-item {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.gallery-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 1;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.footer p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .meme-counters {
+    top: 5rem;
+    right: 1rem;
+  }
+
+  .nav {
+    gap: 1rem;
+  }
+
+  .hero-ctas {
+    flex-direction: column;
+  }
+
+  .cta-primary,
+  .cta-secondary {
+    width: 100%;
+  }
+}
