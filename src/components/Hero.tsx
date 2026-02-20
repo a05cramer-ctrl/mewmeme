@@ -77,7 +77,14 @@ function Hero() {
           <button className="cta-primary" onClick={copyCA}>
             COPY CA
           </button>
-          <button className="cta-secondary">ASCEND ON X</button>
+          <a
+            href="https://x.com/mewc_dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cta-secondary"
+          >
+            ASCEND ON X
+          </a>
         </div>
       </div>
     </section>

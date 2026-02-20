@@ -181,7 +181,9 @@
   transform: translateY(-2px);
 }
 
-.cta-secondary {
+.cta-secondary,
+a.cta-secondary {
+  display: inline-block;
   padding: 1rem 2rem;
   font-size: 1rem;
   font-weight: 600;
@@ -190,11 +192,13 @@
   color: #d4af37;
   border: 2px solid #d4af37;
   border-radius: 8px;
+  text-decoration: none;
   cursor: pointer;
   transition: all 0.2s;
 }
 
-.cta-secondary:hover {
+.cta-secondary:hover,
+a.cta-secondary:hover {
   background: rgba(212, 175, 55, 0.15);
   transform: translateY(-2px);
 }
