@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import mascotImage from '../hf_20260216_103548_7eba767d-037b-4904-8c0c-e02f13996a45.png'
 
+const CONTRACT_ADDRESS = 'E56ZEyTjtCTkERTU9NYzxHRPxtF3csa7pou6XZx7pump'
+
 const MEME_POPUPS = [
   '+5 Jawline',
   'Certified Side Profile',
@@ -13,15 +15,26 @@ const MEME_POPUPS = [
 function Hero() {
   const [visiblePopups, setVisiblePopups] = useState<{ id: number; idx: number; x: number; y: number }[]>([])
 
-  const triggerMeme = () => {
-    const idx = Math.floor(Math.random() * MEME_POPUPS.length)
-    const id = Date.now()
-    const x = 35 + Math.random() * 30
-    const y = 40 + Math.random() * 25
-    setVisiblePopups((prev) => [...prev, { id, idx, x, y }])
-    setTimeout(() => {
-      setVisiblePopups((prev) => prev.filter((p) => p.id !== id))
-    }, 2500)
+  const copyCA = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTRACT_ADDRESS)
+      const idx = Math.floor(Math.random() * MEME_POPUPS.length)
+      const id = Date.now()
+      const x = 35 + Math.random() * 30
+      const y = 40 + Math.random() * 25
+      setVisiblePopups((prev) => [...prev, { id, idx, x, y }])
+      setTimeout(() => {
+        setVisiblePopups((prev) => prev.filter((p) => p.id !== id))
+      }, 2500)
+    } catch {
+      // Fallback for older browsers
+      const textArea = document.createElement('textarea')
+      textArea.value = CONTRACT_ADDRESS
+      document.body.appendChild(textArea)
+      textArea.select()
+      document.execCommand('copy')
+      document.body.removeChild(textArea)
+    }
   }
 
   return (
@@ -61,7 +74,7 @@ function Hero() {
         </p>
 
         <div className="hero-ctas">
-          <button className="cta-primary" onClick={triggerMeme}>
+          <button className="cta-primary" onClick={copyCA}>
             COPY CA
           </button>
           <button className="cta-secondary">ASCEND ON X</button>
